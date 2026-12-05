@@ -116,19 +116,26 @@ Banking-Application-QA/
 
 Python-based Selenium automation is being developed for the ParaBank demo application.
 
-### Current Automated Test
+### Current Automated Tests
 
 **Test file:** `Automation/test_parabank_login.py`
 
-Current test coverage:
+**Application:** [ParaBank Demo Banking Application](https://parabank.parasoft.com/parabank/index.htm)
+
+**Automation tools:** Python, Selenium WebDriver, Pytest, ChromeDriver
+
+#### Completed Test Coverage
 
 1. Launch ParaBank in Chrome.
-2. Verify the page title.
-3. Locate the username field.
-4. Locate the password field.
-5. Verify that both login fields are displayed.
+2. Verify the homepage and login form elements.
+3. Enter valid demo customer credentials.
+4. Verify successful customer authentication.
+5. Verify that the Accounts Overview page is displayed.
+6. Enter an incorrect password.
+7. Verify that ParaBank rejects invalid login credentials.
+8. Verify the login error message.
 
-### Latest Test Execution Result
+#### Latest Test Execution Results
 
 ```text
 Platform: Windows 11
@@ -136,31 +143,27 @@ Python: 3.14.10
 Pytest: 9.2.0
 Selenium: 4.54.0
 
-Test: test_parabank_homepage_loads
+test_parabank_valid_login       PASSED
+test_parabank_invalid_password  PASSED
 
-Result: PASSED
-
-1 passed in 6.61s
+2 passed in 17.54s
 ```
 
-This test was successfully executed using Selenium WebDriver and ChromeDriver.
+**Execution result:** Both automated login scenarios passed successfully using Selenium WebDriver and ChromeDriver against the ParaBank demo application.
 
-**Important:** The current passing test validates the ParaBank homepage and login form elements. It does not yet demonstrate successful automated customer authentication.
+#### HTML Test Report
 
-### Planned Automation Scenarios
+An HTML execution report is generated using pytest-html:
 
-- Valid customer login
-- Invalid password
-- Empty username and password
-- Login error message verification
-- Account overview page verification
+`Automation/parabank-login-report.html`
 
-## Test Reporting
+#### Planned Automation Scenarios
 
-Pytest HTML reporting is configured through the `pytest-html` plugin.
-
-Example command:
-
+- Empty username and password validation
+- Empty username validation
+- Empty password validation
+- Additional login error message verification
+- Further account overview validation
 ```bash
 python -m pytest -v Automation/test_parabank_login.py --html=Automation/parabank-test-report.html --self-contained-html
 ```
