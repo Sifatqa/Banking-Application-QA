@@ -1,27 +1,36 @@
 # Banking Application – Manual & Automation QA Testing Project
 
-## Project Overview
+## 1. Project Overview
 
-This repository is a Software Quality Assurance (QA) portfolio project demonstrating practical knowledge of manual testing and test automation using a banking application.
+This repository is a Software Quality Assurance (QA) portfolio project demonstrating practical knowledge of manual testing, test documentation, defect reporting, and browser automation.
 
 The project initially started as a fictional online banking application testing exercise. It has since been extended to include hands-on testing of the publicly available ParaBank demo banking application.
 
-The project demonstrates test planning, test case design, defect documentation, test execution, browser automation, and test reporting.
+The project demonstrates:
 
-## Project Objectives
+- Test planning and test case design
+- Positive and negative testing
+- Functional testing
+- Defect identification and documentation
+- Automated browser testing
+- Test execution and reporting
+- Version control using Git and GitHub
 
-- Demonstrate manual software testing knowledge and practical QA skills.
+## 2. Project Objectives
+
+- Demonstrate practical software testing knowledge.
 - Design positive and negative test scenarios.
-- Prepare structured test cases and test documentation.
-- Perform functional testing of banking application features.
+- Prepare structured test plans and test cases.
+- Execute functional tests against a demo banking application.
 - Develop automated browser tests using Python and Selenium WebDriver.
 - Execute automated tests using Pytest.
 - Generate HTML test execution reports.
-- Manage QA project documentation and source code using Git and GitHub.
+- Document defects and test results.
+- Maintain QA documentation and automation scripts using Git and GitHub.
 
-## Applications Under Test
+## 3. Applications Under Test
 
-### 1. Fictional Banking Application
+### 3.1 Fictional Banking Application
 
 A hypothetical online banking application used for manual QA documentation and test design.
 
@@ -36,27 +45,27 @@ Modules covered:
 
 **Disclaimer:** This application is fictional. Its sample test scenarios and defect reports are illustrative and are not evidence of testing against a real application.
 
-### 2. ParaBank Demo Banking Application
+### 3.2 ParaBank Demo Banking Application
 
 **Application:** ParaBank by Parasoft
 
 **Website:** https://parabank.parasoft.com/parabank/index.htm
 
-ParaBank is a publicly available demo banking application used for practical manual testing and Selenium automation exercises.
+ParaBank is a publicly available demo banking application used for practical testing and Selenium automation exercises.
 
-Testing scope:
+Current testing scope:
 
-- Homepage verification
-- Login page validation
-- Username and password field validation
+- Homepage and login page verification
 - Valid customer login
-- Invalid login credentials
-- Login error message validation
-- Account overview verification
+- Invalid username validation
+- Invalid password validation
+- Empty username validation
+- Empty password validation
+- Empty username and password validation
+- Accounts Overview verification
+- Authentication behaviour
 
-Testing will be expanded as additional scenarios are automated.
-
-## Repository Structure
+## 4. Repository Structure
 
 ```text
 Banking-Application-QA/
@@ -71,106 +80,106 @@ Banking-Application-QA/
 │   └── ParaBank-Login-Test-Cases.md
 │
 ├── Bug-Reports/
-│   └── BUG-001-Login-Error-Message.md
+│   ├── BUG-001-Login-Error-Message.md
+│   ├── BUG-002-Invalid-Password-Allows-Login.md
+│   └── BUG-003-Invalid-Username-Allows-Login.md
 │
 ├── Test-Execution/
 │   └── Test-Execution-Report.md
 │
 ├── Automation/
 │   ├── test_login.py
-│   └── test_parabank_login.py
+│   ├── test_parabank_login.py
+│   └── parabank-login-report.html
 │
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-*Note: The structure represents the project files, including the ParaBank automation work. Additional reports and test scripts may be added as the project develops.*
+*Note: The structure reflects the project files and current testing work. Confirm filenames before adding or removing files.*
 
-## Testing Types
+## 5. Testing Types
 
 - Functional Testing
 - Positive Testing
 - Negative Testing
-- Regression Testing
 - Smoke Testing
 - UI Validation
 - Login and Authentication Testing
 - Browser Automation Testing
 
-## Tools and Technologies
+## 6. Tools and Technologies
 
 | Tool / Technology | Purpose |
 |---|---|
-| Python | Automation programming |
+| Python 3.14.10 | Automation programming |
 | Selenium WebDriver | Browser automation |
-| Pytest | Automated test execution |
-| Pytest HTML | HTML test reporting |
-| Chrome | Browser under test |
-| ChromeDriver | Chrome browser automation driver |
+| Pytest 9.2.0 | Automated test execution |
+| pytest-html | HTML test reporting |
+| Google Chrome | Browser under test |
+| ChromeDriver | Browser automation driver |
 | Git | Version control |
-| GitHub | Source code and project management |
+| GitHub | Source code management |
 | Markdown | QA documentation |
 
-## Automation Testing
+## 7. Automation Testing
 
-Python-based Selenium automation is being developed for the ParaBank demo application.
-
-### Current Automated Tests
+Python-based Selenium automation is implemented for the ParaBank demo application.
 
 **Test file:** `Automation/test_parabank_login.py`
 
-**Application:** [ParaBank Demo Banking Application](https://parabank.parasoft.com/parabank/index.htm)
+### Automated Test Coverage
 
-**Automation tools:** Python, Selenium WebDriver, Pytest, ChromeDriver
+| Test Scenario | Expected Behaviour | Latest Result |
+|---|---|---|
+| Valid username and password | Successful login | PASS |
+| Invalid username | Reject login | FAIL |
+| Invalid password | Reject login | FAIL |
+| Empty username | Reject login | PASS |
+| Empty password | Reject login | PASS |
+| Both fields empty | Reject login | PASS |
 
-#### Completed Test Coverage
+### Latest Consolidated Execution Results
 
-1. Launch ParaBank in Chrome.
-2. Verify the homepage and login form elements.
-3. Enter valid demo customer credentials.
-4. Verify successful customer authentication.
-5. Verify that the Accounts Overview page is displayed.
-6. Enter an incorrect password.
-7. Verify that ParaBank rejects invalid login credentials.
-8. Verify the login error message.
+**Execution environment:**
+- Operating System: Windows 11
+- Python: 3.14.10
+- Pytest: 9.2.0
+- Browser: Google Chrome
+- Automation: Selenium WebDriver
 
-#### Latest Test Execution Results
+| Execution Metric | Result |
+|---|---:|
+| Total Tests | 6 |
+| Passed | 4 |
+| Failed | 2 |
+| Blocked | 0 |
+| Pass Rate | 66.67% |
 
-```text
-Platform: Windows 11
-Python: 3.14.10
-Pytest: 9.2.0
-Selenium: 4.54.0
+### Defect Documentation
 
-test_parabank_valid_login       PASSED
-test_parabank_invalid_password  PASSED
+Two unexpected authentication behaviours were observed during testing:
 
-2 passed in 17.54s
-```
+**BUG-002: Invalid Password Allows Successful Login**
+- Incorrect password resulted in redirection to Accounts Overview.
+- Related test: `test_parabank_invalid_password`.
 
-**Execution result:** Both automated login scenarios passed successfully using Selenium WebDriver and ChromeDriver against the ParaBank demo application.
+**BUG-003: Invalid Username Allows Successful Login**
+- Invalid username resulted in redirection to Accounts Overview.
+- Related test: `test_parabank_invalid_username`.
 
-#### HTML Test Report
+Both findings require further investigation against the public ParaBank demo environment before being classified as confirmed security defects.
 
-An HTML execution report is generated using pytest-html:
+### HTML Test Reporting
 
-`Automation/parabank-login-report.html`
+An HTML test execution report can be generated using:
 
-#### Planned Automation Scenarios
-
-- Empty username and password validation
-- Empty username validation
-- Empty password validation
-- Additional login error message verification
-- Further account overview validation
 ```bash
 python -m pytest -v Automation/test_parabank_login.py --html=Automation/parabank-test-report.html --self-contained-html
 ```
 
-The command executes the automated test and generates an HTML report.
-
-## Installation and Execution
+## 8. Installation and Execution
 
 ### Prerequisites
 
@@ -188,39 +197,40 @@ python -m pip install -r requirements.txt
 ### Execute Automated Tests
 
 ```bash
-python -m pytest -v Automation/
+python -m pytest -v Automation/test_parabank_login.py
 ```
 
 ### Generate HTML Report
 
 ```bash
-python -m pytest -v Automation/ --html=Automation/parabank-test-report.html --self-contained-html
+python -m pytest -v Automation/test_parabank_login.py --html=Automation/parabank-test-report.html --self-contained-html
 ```
 
-## Project Status
+## 9. Project Status
 
 **Manual QA Documentation**
-- Initial test planning completed.
+- Test planning completed.
 - Manual test cases prepared.
 - Sample defect documentation prepared.
-- Test execution reporting template prepared.
+- Test execution report updated with actual automation results.
 
-**ParaBank Testing**
+**ParaBank Automation**
 - Demo application accessed successfully.
-- Demo customer account registered and login manually verified.
-- Selenium and ChromeDriver configured.
-- Homepage and login form element automation test successfully executed.
-- Automated customer login scenarios are planned next.
+- Selenium WebDriver and ChromeDriver configured.
+- Six login automation scenarios implemented and executed.
+- Four automated tests passed.
+- Two authentication tests failed and were documented for investigation.
+- HTML test reporting configured.
 
-## Important Disclaimer
+## 10. Limitations and Disclaimer
 
 This is an educational QA portfolio project.
 
-The fictional banking application documentation contains hypothetical test scenarios and sample defects.
+The fictional banking application documentation contains hypothetical test scenarios and illustrative defects.
 
-ParaBank is a publicly available demo application used for practical testing exercises. Automated test results are reported only for scenarios that have actually been executed.
+ParaBank is a publicly available demo application, not a production banking system. Test results represent observed behaviour during the recorded execution and should not be interpreted as evidence of a confirmed security vulnerability.
 
-Only fictional demo account information should be used. No real banking credentials, customer information, or confidential employer data should be included in this repository.
+Only fictional demo account information should be used. Never include real banking credentials, customer information, session cookies, or confidential employer data in this repository.
 
 ## Author
 
